@@ -3313,6 +3313,9 @@ export const PlayerScreen = {
     if (!isVisible && this.controlFocusZone === "skipIntro") {
       this.controlFocusZone =
         this.controlsVisible && this.isSeekBarAvailable() ? "progress" : "buttons";
+      // Project the new zone. Callers on the 1s tick do not re-render, so without
+      // this the highlight and native focus stay on the vanishing skip button.
+      this.renderControlButtons();
     }
     if (!shouldShow) {
       button.innerHTML = "";
